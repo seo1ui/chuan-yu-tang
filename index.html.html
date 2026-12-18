@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd966"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🍲%3C/text%3E%3C/svg%3E">
+<title>川魚堂｜酒酒值班室</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#3b2a20;--paper:#fff7ea;--but:#ffd966;--mint:#c4ecd5;--peach:#ffd9cc;--sky:#d3e8ff;--dim:#7a6657;--btn:#ff8a6b;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) radial-gradient(#e6d5b6 1.2px,transparent 1.5px) 0 0/18px 18px;color:var(--ink);font:16px/1.75 "Chiron GoRound TC","Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:env(safe-area-inset-top) 0 calc(100px + env(safe-area-inset-bottom))}
+.sign{width:calc(100% - 28px);max-width:640px;margin:14px auto 0;background:var(--but);border:3px solid var(--ink);border-radius:28px;box-shadow:5px 5px 0 var(--ink);text-align:center;padding:14px 12px 12px}
+.sign b{display:block;font-weight:900;font-size:38px;letter-spacing:.18em;text-indent:.18em;line-height:1.25}
+.sign span{font-size:14px;font-weight:700}
+.sign a{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:99px;padding:1px 12px;text-decoration:none}
+.badge{display:inline-block;font:700 13px/1.6 "Chiron GoRound TC","Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:1px 12px;border-radius:99px;border:2px solid var(--ink);background:#fff;margin:0 0 4px}
+.badge.on{background:var(--mint)}.badge.off{background:var(--peach)}
+h2 .badge{margin-left:8px;vertical-align:middle}
+main{max-width:640px;margin:20px auto 0;padding:0 16px}
+h2{font-size:24px;font-weight:900;margin:6px 0 2px;border-bottom:3px dotted #ff8a6b;padding-bottom:6px}
+.v>h2:first-of-type:before{content:"🐾";margin-right:6px;font-size:.8em}
+.sm{color:var(--dim);font-size:14px;margin:6px 0 12px}
+.v{display:none}.v.on{display:block;animation:fade .35s both}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:616px;margin:auto;display:flex;gap:4px;background:#fff;border:3px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--ink);padding:5px}
+nav button{flex:1;background:none;border:0;border-radius:99px;color:var(--ink);font:700 13px/1.3 "Chiron GoRound TC","Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;padding:6px 2px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--btn)}
+.note{background:#fffdf6;border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 14px 12px;margin:20px 0;position:relative;white-space:pre-wrap;transform:rotate(-.5deg)}
+.note:nth-of-type(even){transform:rotate(.5deg)}.note:nth-of-type(3n+2){background:#f0fbf4}.note:nth-of-type(3n){background:#fff3ec}
+.note:before{content:"";position:absolute;top:-13px;left:50%;width:60px;height:20px;margin-left:-30px;background:rgba(255,217,102,.85);border:2px solid var(--ink);border-radius:4px;transform:rotate(-3deg)}
+.note h3{margin:0 0 4px;font-size:14px;font-weight:900;color:#c13d25}
+.btn{display:inline-block;font:700 15px/1.5 "Chiron GoRound TC","Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--btn);color:var(--ink);border:2.5px solid var(--ink);border-radius:99px;padding:6px 16px;cursor:pointer;text-decoration:none;margin:0 6px 8px 0;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:active,.pot button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.g{background:#fff}
+:focus-visible{outline:3px solid #2b6fff;outline-offset:2px}
+textarea,input,select{font:inherit;color:var(--ink);background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;width:100%}
+textarea{min-height:84px}
+.wx{border:2.5px solid var(--ink);border-radius:18px;background:#fff;padding:10px 14px;margin:8px 0;box-shadow:3px 3px 0 var(--ink)}
+.wx.冷{background:var(--sky)}.wx.雨{background:#dfe6ee}.wx.熱{background:var(--peach)}.wx.好{background:#fff0b8}#fe{background:var(--peach)}
+.wx b{font-size:20px;display:block}
+.pot{display:flex;align-items:center;gap:10px;margin:8px 0;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 10px}
+.pot span{flex:1;font-weight:700}.pot output{min-width:56px;text-align:center;font-size:26px;font-weight:900}
+.pot button{width:46px;height:46px;font-size:24px;font-weight:900;background:var(--but);color:var(--ink);border:2.5px solid var(--ink);border-radius:50%;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.er,.up{color:#c0361f;font-weight:700}.dn{color:#1f7a4a;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 4px;border-bottom:2px dotted #cdb89a}th{color:var(--dim);font-weight:700;font-size:14px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+details{margin:10px 0;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:8px 12px}summary{cursor:pointer;font-weight:700}
+.hide{display:none}
+.cat{display:inline-block;font-style:normal;animation:bob 2.4s ease-in-out infinite}
+#in{position:fixed;inset:0;z-index:99;background:var(--but);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;clip-path:circle(150% at 50% 85%);transition:clip-path .8s cubic-bezier(.7,0,.3,1)}
+#in.go{clip-path:circle(0 at 50% 85%)}
+.ic{position:relative;font-size:88px;line-height:1;animation:hop 1s ease-in-out infinite}
+.ic b{position:absolute;right:-38px;top:-22px;font-size:54px;font-weight:400;animation:peek .6s .3s both}
+.tt{display:flex;gap:6px;margin-top:22px;font-size:46px;font-weight:900}
+.tt i{font-style:normal;animation:pop .5s both}.tt i:nth-child(2){animation-delay:.15s}.tt i:nth-child(3){animation-delay:.3s}
+.ts{margin-top:12px;font-weight:700;background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:2px 18px;box-shadow:3px 3px 0 var(--ink);animation:fade .5s 1s both}
+.sp{position:absolute;font-size:26px;animation:tw 1.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-14px)}}
+@keyframes peek{from{transform:scale(0) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:translateY(24px) scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes tw{50%{transform:scale(1.4) rotate(20deg);opacity:.6}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-3px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){#in{display:none}.v.on,.cat{animation:none}}
+</style></head><body>
+<div id="in" aria-hidden="true"><span class="sp" style="left:16%;top:20%">✨</span><span class="sp" style="right:14%;top:28%;animation-delay:.5s">⭐</span><span class="sp" style="left:22%;bottom:22%;animation-delay:.9s">✨</span><div class="ic">🍲<b>🐱</b></div><div class="tt"><i>川</i><i>魚</i><i>堂</i></div><div class="ts">酒酒開店囉！</div></div>
+<div class="sign"><b>川魚堂</b><span>藥膳火鍋｜酒酒值班室 <i class="cat">🐱</i></span><br><a href="#v4" id="jg">加到手機桌面 ›</a></div>
+<main>
+
+<section class="v on" id="v0"><h2>今日<span class="badge" id="bd"></span></h2><p class="sm">打開就有：天氣、剩幾鍋、今晚要發的字。</p>
+<div class="wx" id="fe" style="display:none"></div>
+<div class="wx" id="wxc"><b id="wx">正在看天氣…</b><span id="wx2" class="sm"></span></div>
+<p class="sm">今晚剩幾鍋（按 ＋／－ 調整，每天自動重設為 20）</p>
+<div id="pots"></div><button class="btn g" id="rp">全部重設為 20</button>
+<label class="sm"><input type="checkbox" id="ck" style="width:auto"> 把剩餘鍋數寫進文案</label>
+<div class="note"><h3>IG 限動</h3><span id="s1"></span></div>
+<div class="note"><h3>LINE 官方帳號</h3><span id="s2"></span></div>
+<div class="note"><h3>推薦配圖</h3><span id="s3"></span></div>
+<button class="btn" id="re">換一句</button><button class="btn g" id="c1">複製限動</button><button class="btn g" id="c2">複製 LINE</button><span class="sm" id="m1"></span>
+<p class="sm">天氣抓不到時手動選：<button class="btn g" data-w="冷">很冷</button><button class="btn g" data-w="雨">下雨</button><button class="btn g" data-w="熱">悶熱</button><button class="btn g" data-w="好">舒適</button></p>
+<details><summary>臨時公告（公休、晚開、售完）</summary><select id="an" aria-label="公告類型"><option>臨時公休一天</option><option>晚一點開門</option><option>提早打烊</option><option>湯底售完</option></select><input id="at" placeholder="補充（例如：開門時間改成 18:00）" style="margin:8px 0"><button class="btn" id="ag">產生公告</button><div id="ar"></div></details></section>
+
+<section class="v" id="v1"><h2>本週排程</h2><p class="sm">依季節排好週二、週四、週六（週三公休），一鍵加進手機行事曆，到時間會提醒你發。</p>
+<input id="ing" list="il" aria-label="本週主打食材"><datalist id="il"></datalist>
+<p class="sm">食材是一般季節參考，請依實際進貨改。</p>
+<p class="sm">想讓新客人看到：IG 一般貼文多半只有追蹤者看得到，輪播和 Reels 比較會被推給還沒追蹤的人，所以週二、週四排這兩種。</p>
+<button class="btn" id="wk">排出本週草稿</button><button class="btn g hide" id="ics">加到行事曆 (.ics)</button><span class="sm" id="im"></span><div id="wkr"></div></section>
+
+<section class="v" id="v2"><h2>回評論</h2><p class="sm">貼一則客人的 Google 評論，幫你擬好回覆。回覆評論最花時間，這裡 5 秒搞定。</p>
+<textarea id="rv" placeholder="貼上客人的評論"></textarea>
+<div class="row"><select id="st" aria-label="星等"><option value="0">星等：不確定</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><select id="tn" aria-label="語氣"><option>親切</option><option>正式</option></select><button class="btn" id="rg">擬回覆</button></div>
+<div id="rr"></div></section>
+
+<section class="v" id="v3"><h2>菜價帳本</h2><p class="sm">送貨來了，記一筆。哪樣菜變貴了，一眼看到。</p>
+<div class="row"><input id="pn" list="pl" placeholder="品項"><datalist id="pl"></datalist><input id="pp" type="number" min="0" step="0.5" placeholder="單價"><button class="btn" id="pa" style="flex:none">加入</button></div>
+<details><summary>一次貼多筆（品項,單價，一行一筆）</summary><textarea id="pb" placeholder="高麗菜,35&#10;白蘿蔔,23"></textarea><button class="btn g" id="pi">匯入</button></details>
+<p class="sm" id="pm" aria-live="polite"></p><p id="ps" style="font-size:19px;font-weight:700;margin:6px 0"></p>
+<table><thead><tr><th>品項</th><th>最近</th><th>比上次</th><th>筆數</th></tr></thead><tbody id="pt"></tbody></table>
+<button class="btn g" id="pu" style="margin-top:10px">撤銷上一筆</button><button class="btn g" id="px" style="margin-top:10px">匯出 CSV</button><button class="btn g" id="pc" style="margin-top:10px">清空帳本</button></section>
+
+<section class="v" id="v4"><h2>更多</h2>
+<h2 style="font-size:17px;border:0">講一句就好</h2><p class="sm">備料手濕時，按麥克風講，再送去 AI 寫成貼文。</p>
+<textarea id="idea" placeholder="例如：今天進了新的白蘿蔔，晚上有兩隻柴犬來吃飯"></textarea>
+<button class="btn g" id="mic">🎤 開始講</button><a class="btn" id="oc" target="_blank" rel="noopener">請 Claude 寫</a><a class="btn g" id="og" target="_blank" rel="noopener">請 ChatGPT 寫</a><p class="sm" id="mm"></p>
+<h2 style="font-size:17px;border:0">常見問題快速回覆</h2><p class="sm">客人私訊問起，按一下複製。內容只用店家資料，不含價格與優惠。</p><div id="fq"></div>
+<h2 style="font-size:17px;border:0">今日小記</h2><p class="sm">打烊後記一筆，累積幾天就看得出哪天忙、哪天閒。</p>
+<div class="row"><input id="dg" type="number" min="0" inputmode="numeric" placeholder="來客組數" aria-label="來客組數"><input id="dm" type="number" min="0" inputmode="numeric" placeholder="營業額 NT$" aria-label="營業額"></div>
+<input id="dn" placeholder="備註（例如：下雨、有人包場）" style="margin:8px 0"><button class="btn" id="ds">存今天</button><button class="btn g" id="dx">清空小記</button><p class="sm" id="dmsg" aria-live="polite"></p>
+<table><thead><tr><th>日期</th><th>組數</th><th>營業額</th><th>備註</th></tr></thead><tbody id="dt"></tbody></table><p class="sm" id="da"></p>
+<h2 style="font-size:17px;border:0">酒酒籤（給客人玩）</h2><p class="sm">桌上貼 QR code，客人一天抽一支，附推薦湯底，分享出去就是新客人。</p>
+<button class="btn" id="dr">抽今天的籤</button><div class="note hide" id="fo"></div><button class="btn g hide" id="cf">複製分享</button><span class="sm" id="mf"></span>
+<details id="jd"><summary>放到手機桌面，每天一點就開</summary>
+<p class="sm"><b>iPhone：</b>用 Safari 開啟網址，點下方的分享鍵，選「加入主畫面」。<br><b>Android：</b>用 Chrome 開啟網址，點右上角的 ⋮，選「加到主畫面」。<br>之後點桌面上的圖示，就像 App 一樣打開。</p>
+<p class="sm"><b>資料存在哪：</b>剩鍋數、菜價、小記都存在這支手機的瀏覽器裡，不會傳到別的地方，也不會跟別支手機同步。菜價可以在「菜價」頁匯出 CSV 備份。</p>
+<p class="sm"><b>文案怎麼來：</b>文案是範本加規則，不是即時 AI。想要更貼近今天發生的事，用上面「講一句就好」交給 AI 寫。發文前請老闆自己看過。</p></details></section>
+</main>
+<nav role="tablist"><button role="tab" aria-selected="true">🍲<br>今日</button><button role="tab" aria-selected="false">📅<br>排程</button><button role="tab" aria-selected="false">💬<br>回評論</button><button role="tab" aria-selected="false">🥬<br>菜價</button><button role="tab" aria-selected="false">✨<br>更多</button></nav>
+<script>
+var $=function(i){return document.getElementById(i)};
+function h(t,x,c){var e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;return e}
+function copy(t,el){if(el.dataset.o===undefined)el.dataset.o=el.textContent;var f=function(m){el.textContent=m;setTimeout(function(){el.textContent=el.dataset.o},2000)};if(!t||!t.trim()){f("還沒有文案，先選天氣");return}try{navigator.clipboard.writeText(t).then(function(){f("已複製")},function(){f("複製失敗，請手動選取")})}catch(e){f("複製失敗，請手動選取")}}
+function ld(k,d){try{var s=localStorage.getItem(k);return s?JSON.parse(s):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function tp(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Taipei"}))}
+function dk(){var d=tp();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+var navs=document.querySelectorAll("nav button");
+navs.forEach(function(b,i){b.onclick=function(){navs.forEach(function(x,j){x.setAttribute("aria-selected",i===j);$("v"+j).classList.toggle("on",i===j)});window.scrollTo(0,0);try{history.replaceState(null,"","#v"+i)}catch(e){}}});
+$("jg").onclick=function(e){e.preventDefault();navs[4].onclick();$("jd").open=true;$("jd").scrollIntoView()};
+var hh=+(location.hash.match(/^#v(\d)$/)||[])[1];if(hh>=0&&hh<5)navs[hh].onclick();
+
+/* 今日 */
+var SOUP=["養生藥膳","大漢蒙古（奶香）","天香麻辣"],SH=["藥膳","奶香","麻辣"];
+var C={"冷":{s:1,v:["今晚很冷，酒酒已經縮在門口等你。{S}，暖一暖再回家。","寒流夜，什麼都不用想，來一鍋奶香的就對了。","外面冷到不想動？那就動去川魚堂，{S}等你。"]},
+"雨":{s:0,v:["下雨天，酒酒不出門，但鍋子很熱。{S}慢慢喝，不趕。","雨聲配熱湯，今晚的標準配備。{S}。","外面在下雨，店裡很安靜。來吧台坐，{S}。"]},
+"熱":{s:2,v:["悶熱的夜晚，反而更想吃一鍋辣的、流一身汗。{S}。","酒酒不吃辣，但今晚你需要。{S}，痛快一下。","這種天氣吃火鍋才夠勁。{S}。"]},
+"好":{s:0,v:["今晚天氣剛好，剛好來一鍋。{S}。","不冷不熱，最適合慢慢吃。{S}。","天氣不錯，酒酒在店裡等你。{S}。"]}};
+C["冷"].v.push("寒流來了，酒酒把暖氣讓給你。{S}，熱湯先上桌。");C["雨"].v.push("雨天沒人想出門，所以我們把鍋煮得更香。{S}。");C["熱"].v.push("流一身汗也是一種享受。{S}，辣得剛剛好。");C["好"].v.push("今天不趕時間，來吧台坐一下。{S}。");
+C["冷"].p=["酒酒縮在門口，背景是店內暖黃燈光","奶香湯底冒煙的特寫，鏡頭貼近鍋緣","兩隻手捧著熱湯碗，背景虛化"];
+C["雨"].p=["玻璃窗上的雨滴，窗內是熱鍋","吧台上一鍋藥膳湯底，湯勺入鏡","店門口招牌亮燈，地面有雨水反光"];
+C["熱"].p=["麻辣鍋紅油翻滾的特寫，筷子夾起食材","三種湯底並排，辣鍋放中間","吧台空位加一鍋剛上桌的辣鍋"];
+C["好"].p=["傍晚店門口招牌亮燈","吧台座位全景，鍋子剛上桌","酒酒坐在店門口看路人"];
+var TG={"冷":"寒流火鍋","雨":"下雨天吃什麼","熱":"麻辣鍋","好":"深夜食堂"};
+var W=null,idx=0,P=ld("pots",{k:"",v:[20,20,20]});
+if(P.k!==dk())P={k:dk(),v:[20,20,20]};
+function drawPots(){var o=$("pots");o.innerHTML="";
+ SOUP.forEach(function(n,i){var d=h("div",undefined,"pot"),m=h("button","−"),p=h("button","＋"),v=document.createElement("output");
+  function up(){v.textContent=P.v[i]>0?P.v[i]:"賣完";sv("pots",P);render()}
+  m.setAttribute("aria-label",n+" 減一鍋");p.setAttribute("aria-label",n+" 加一鍋");
+  m.onclick=function(){if(P.v[i]>0){P.v[i]--;up()}};p.onclick=function(){if(P.v[i]<20){P.v[i]++;up()}};
+  d.appendChild(h("span",n));d.appendChild(m);d.appendChild(v);d.appendChild(p);o.appendChild(d);v.textContent=P.v[i]>0?P.v[i]:"賣完"})}
+function left(){if(!$("ck").checked)return"";var a=P.v.map(function(v,i){return SH[i]+(v>0?"剩 "+v+" 鍋":"已售完")});return"今晚："+a.join("、")}
+function render(){var clos=tp().getDay()===3;if(!W&&!clos)return;var c=C[W]||C["好"],t=c.v[idx%c.v.length].replace("{S}","今晚推薦"+SOUP[c.s]),l=left();
+ $("s1").textContent=clos?"今天週三公休。\n酒酒今天休息，明天 17:00 開門，大家吃飽再來。":t+(l?"\n"+l:"")+"\n17:00–01:00｜寵物友善｜中和自立路 58 巷 2 號\n#川魚堂 #藥膳火鍋 #中和美食 #寵物友善餐廳 #"+TG[W||"好"];
+ $("s2").textContent=clos?"今天週三公休，明天 17:00 見。":"【川魚堂】"+t+(l?"\n"+l:"")+"\n營業 17:00–01:00（週三公休）｜寵物友善，歡迎帶毛孩來";var pc=C[W||"好"].p;$("s3").textContent=clos?"酒酒睡覺的照片，配大字「今天公休」。":pc[idx%pc.length]+"\n限動用直式 9:16，主體放中間，上下各留一點空間放字。"}
+function setW(w,a,b){W=w;$("wxc").className="wx "+w;$("wx").textContent=({"雨":"🌧️","冷":"🥶","熱":"🥵","好":"☀️"}[w]||"")+" "+a;$("wx2").textContent=b||"";render()}
+async function weather(){try{var r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=24.9936&longitude=121.4969&hourly=temperature_2m,precipitation_probability&timezone=Asia%2FTaipei&forecast_days=1");
+ var j=await r.json(),T=j.hourly.temperature_2m,Q=j.hourly.precipitation_probability,tm=[],pr=[0];
+ for(var k=18;k<24;k++){if(T[k]!=null)tm.push(T[k]);if(Q[k]!=null)pr.push(Q[k])}if(!tm.length)throw 0;
+ var lo=Math.min.apply(0,tm),hi=Math.max.apply(0,tm),rn=Math.max.apply(0,pr),w=rn>=60?"雨":lo<=15?"冷":hi>=28?"熱":"好";
+ var a={"雨":"今晚有雨","冷":"今晚偏冷","熱":"今晚悶熱","好":"今晚天氣舒適"}[w],b="約 "+Math.round(lo)+"–"+Math.round(hi)+"°C，降雨機率最高 "+rn+"%（中和，18 點後）";sv("wx",{k:dk(),w:w,a:a,b:b});setW(w,a,b)}
+ catch(e){var c=ld("wx",null);if(c&&c.k===dk())setW(c.w,c.a,c.b+"（沒網路，用稍早抓到的）");else{$("wx").textContent="抓不到天氣";$("wx2").textContent="請用下面的按鈕手動選"}}}
+document.querySelectorAll("[data-w]").forEach(function(b){b.onclick=function(){setW(b.dataset.w,"手動選擇："+b.textContent)}});
+$("re").onclick=function(){idx++;render()};$("ck").onchange=render;
+$("c1").onclick=function(){copy($("s1").textContent,$("m1"))};$("c2").onclick=function(){copy($("s2").textContent,$("m1"))};
+function badge(){var t=tp(),hr=t.getHours(),d=(hr<1?t.getDay()+6:t.getDay())%7,b=$("bd"),op=d!==3&&(hr>=17||hr<1);b.className="badge "+(op?"on":"off");b.textContent=d===3?"今日公休":op?"營業中，到 01:00":"17:00 開門"}
+drawPots();weather();badge();setInterval(badge,60000);
+var FE=[[12,22,"冬至","藥膳湯底的主場，可以主打養生藥膳。節氣日期約略，請以當年為準。"],[12,25,"聖誕節","適合約朋友的日子。先確認有沒有留位或優惠，沒有就不要寫。"],[12,31,"跨年","深夜營業是你的優勢。先確認跨年夜的營業時間再發。"],[1,1,"元旦","新年第一鍋。先確認營業時間。"],[2,14,"情人節","吧台雙人座的好時機。"],[8,8,"父親節","可以發家庭聚餐，但店只有約 12 個座位，記得提醒客人早點來。"]];
+function fest(){var t=tp(),y=t.getFullYear(),z=new Date(y,t.getMonth(),t.getDate()),best=null;FE.forEach(function(f){var d=new Date(y,f[0]-1,f[1]);if(d<z)d=new Date(y+1,f[0]-1,f[1]);var n=Math.round((d-z)/864e5);if(n<=10&&(!best||n<best.n))best={n:n,f:f}});if(!best)return;var e=$("fe");e.style.display="block";e.innerHTML="";e.appendChild(h("b",best.f[2]+(best.n?"，還有 "+best.n+" 天":"，就是今天")));e.appendChild(h("span",best.f[3],"sm"))}
+fest();
+$("rp").onclick=function(){P.v=[20,20,20];sv("pots",P);drawPots();render()};
+
+$("ag").onclick=function(){var B={"臨時公休一天":"今天臨時公休，不好意思讓大家白跑一趟。","晚一點開門":"今天會晚一點開門，造成不便請見諒。","提早打烊":"今晚會提早打烊，想來的朋友請早點到。","湯底售完":"今晚部分湯底已售完，想吃的朋友建議早點來。"},e=$("at").value.trim(),x="【川魚堂公告】"+B[$("an").value]+(e?"\n"+e:"")+"\n謝謝大家體諒，酒酒也跟你說聲抱歉。",o=$("ar");o.innerHTML="";var n=h("div",undefined,"note");n.appendChild(h("div",x));var b=h("button","複製","btn g");b.style.marginTop="8px";b.onclick=function(){copy(x,b)};n.appendChild(b);o.appendChild(n)};
+/* 排程 */
+var SEA={冬:["白蘿蔔","大白菜","茼蒿","高麗菜"],春:["高麗菜","玉米","竹筍"],夏:["冬瓜","玉米","絲瓜"],秋:["菇類","芋頭","白蘿蔔"]};
+var mo=tp().getMonth()+1,se=mo>=12||mo<=2?"冬":mo<=5?"春":mo<=8?"夏":"秋";
+SEA[se].forEach(function(x){var o=document.createElement("option");o.value=x;$("il").appendChild(o)});var I=ld("ing",null);$("ing").value=I&&I.s===se?I.v:SEA[se][0];$("ing").onchange=function(){sv("ing",{s:se,v:this.value})};
+var DR=[];
+$("wk").onclick=function(){var g=$("ing").value.trim()||SEA[se][0];
+ DR=[{day:"週二",dow:2,t:"輪播圖文（5 張）",x:"1. "+se+"天的"+g+"，酒酒先巡過了\n2. "+g+"放進湯底裡，一起煮\n3. 三種自熬湯底：養生藥膳、大漢蒙古（奶香）、天香麻辣\n4. 每種湯底每天限量 20 鍋，賣完就沒有\n5. 17:00–01:00，週三公休，寵物友善\n   新北市中和區自立路 58 巷 2 號"},
+ {day:"週四",dow:4,t:"Reels 15 秒腳本",x:"0–3 秒｜酒酒在門口抬頭看天空；旁白「今晚的天氣……」\n3–8 秒｜湯底冒煙特寫；旁白「自己熬的湯，慢慢煮」\n8–13 秒｜夾起"+g+"放進鍋裡；旁白「這週的主角是"+g+"」\n13–15 秒｜吧台座位；字卡「今晚，來吧台坐」"},
+ {day:"週六",dow:6,t:"IG／FB 貼文",x:"【酒酒日記】\n這週店裡進了"+g+"，酒酒負責監工（其實是在睡覺）。\n\n三種湯底各煮一種風格，你想從哪一鍋開始？\n每種湯底每天限量 20 鍋。\n\n營業 17:00–01:00，週三公休，寵物友善。\n#川魚堂 #藥膳火鍋 #中和美食 #寵物友善餐廳 #深夜食堂"}];
+ var IM=["輪播 4:5 直式。第 1 張："+g+"放在鍋邊特寫，第 2 張鍋子冒煙，第 3 張三種湯底並排，第 4 張吧台，第 5 張店門口與酒酒。","直式 9:16，分四段各拍 3–5 秒。第一段先拍酒酒，湯底冒煙要貼近鍋緣拍。","主圖：酒酒和"+g+"同框。封面放大字「酒酒日記」，文字不要壓到酒酒的臉。"];DR.forEach(function(d,i){d.img=IM[i]});
+ var o=$("wkr");o.innerHTML="";DR.forEach(function(d){var n=h("div",undefined,"note");n.appendChild(h("h3",d.day+"（"+(nd(d.dow).getMonth()+1)+"/"+nd(d.dow).getDate()+"）｜"+d.t));n.appendChild(h("div",d.x));var pic=h("div","📷 配圖："+d.img);pic.style.cssText="margin-top:8px;font-size:14px;color:#6b4a2b;white-space:normal";n.appendChild(pic);
+  var b=h("button","複製","btn g");b.style.marginTop="8px";b.onclick=function(){copy(d.x,b)};n.appendChild(b);o.appendChild(n)});$("ics").classList.remove("hide")};
+function saveF(name,data,el,ok){var fb=function(){el.textContent="這裡不能下載，已複製內容";copy(data,{dataset:{},textContent:""})};
+ if(!(window.claude&&claude.use)){fb();return}
+ claude.use("downloads").then(function(d){if(!d){fb();return}d.save({filename:name,data:data}).then(function(){el.textContent=ok},function(e){el.textContent=e&&e.code==="host_unavailable"?"這個 App 不能存檔，請用瀏覽器開啟":"沒有儲存"})},fb)}
+function esc(s){return s.replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
+function fold(s){var o="";while(s.length>20){o+=s.slice(0,20)+"\r\n ";s=s.slice(20)}return o+s}
+function nd(w){var t=tp(),df=(w-t.getDay()+7)%7;if(df===0&&t.getHours()>=18)df=7;t.setDate(t.getDate()+df);return t}
+function p2(n){return(n<10?"0":"")+n}
+$("ics").onclick=function(){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//chuanyutang//TW"],now=tp();
+ DR.forEach(function(d,i){var t=new Date(now),df=(d.dow-t.getDay()+7)%7;if(df===0&&t.getHours()>=18)df=7;t.setDate(t.getDate()+df);
+  var ds=t.getFullYear()+p2(t.getMonth()+1)+p2(t.getDate());
+  L.push("BEGIN:VEVENT","UID:cyt-"+ds+"-"+i+"@local","DTSTAMP:"+ds+"T000000","DTSTART:"+ds+"T180000","DTEND:"+ds+"T183000",fold("SUMMARY:"+esc("發文："+d.t)),fold("DESCRIPTION:"+esc(d.x+"\n配圖："+d.img)),"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:發文時間到","END:VALARM","END:VEVENT")});
+ L.push("END:VCALENDAR");saveF("chuanyutang-week.ics",L.join("\r\n"),$("im"),"已下載，用手機開啟就能加入行事曆")};
+
+/* 回評論 */
+var COMP=["貴","難吃","雷","等很久","等太久","太鹹","太油","不新鮮","態度","失望","吵","髒","不會再"],TH=[["湯","自熬湯底"],["寵物","帶毛孩來吃飯這件事"],["毛孩","帶毛孩來吃飯這件事"],["貓","店貓酒酒"],["酒酒","店貓酒酒"],["深夜","深夜食堂的氛圍"],["宵夜","深夜食堂的氛圍"],["老闆","服務"],["服務","服務"]];
+var rix=0;$("tn").value=ld("tn","親切");$("tn").onchange=function(){sv("tn",this.value)};
+$("rg").onclick=function(){var t=$("rv").value.trim(),s=+$("st").value,o=$("rr");o.innerHTML="";if(!t){o.appendChild(h("p","先貼上一則評論。","er"));return}
+ var neg=s>0?s<=2:COMP.some(function(k){return t.indexOf(k)>-1}),pos=s>=4||(s===0&&!neg&&/好吃|推|讚|喜歡|滿意|棒|划算|舒服/.test(t)),T="這次的用餐";
+ for(var i=0;i<TH.length;i++)if(t.indexOf(TH[i][0])>-1){T=TH[i][1];break}
+ var R=neg?["謝謝你願意告訴我們這次的狀況，讓你不開心真的很抱歉。我們會認真檢討。方便的話，歡迎用 LINE 官方帳號私訊我們說明細節，也希望還有機會再為你服務。","收到你的評論了。這次的體驗沒有達到我們該有的水準，很抱歉。想了解更多細節，請用 LINE 官方帳號私訊我們，我們會親自跟進。"]:
+ pos?["謝謝你特地寫下來！你提到的"+T+"，我們很開心有被看見。歡迎再來吧台坐。","謝謝你的好評！"+T+"是我們很用心的地方，下次來也歡迎跟老闆聊聊你的口味。"]:
+ ["謝謝你的回饋！我們會把你的意見帶回店裡，也期待下次再見。"];
+ var x=R[rix++%R.length];if($("tn").value==="正式")x=x.replace(/你/g,"您").replace(/！/g,"。");var n=h("div",undefined,"note");n.appendChild(h("h3",neg?"建議回覆（需道歉型）":pos?"建議回覆（感謝型）":"建議回覆"));n.appendChild(h("div",x));
+ var b=h("button","複製","btn g");b.onclick=function(){copy(x,b)};n.appendChild(b);var c=h("button","換一則","btn g");c.onclick=function(){$("rg").onclick()};n.appendChild(c);o.appendChild(n);
+ if(pos){var q=t.replace(/\s+/g," ").split(/[。！!？?\n]/).filter(function(z){return z.length>=6})[0]||t;q=q.slice(0,50);var cap="客人這樣說川魚堂：\n「"+q+"」\n\n謝謝你來，也謝謝你寫下來。\n17:00–01:00｜週三公休｜寵物友善\n#川魚堂 #藥膳火鍋 #中和美食 #客人好評",m2=h("div",undefined,"note");m2.appendChild(h("h3","好評變貼文（IG 限動／貼文）"));m2.appendChild(h("div",cap));var pc2=h("div","📷 配圖：黑板底的文字卡，把這句放大字；不要放客人的名字或頭像。");pc2.style.cssText="margin-top:8px;font-size:14px;color:#6b4a2b;white-space:normal";m2.appendChild(pc2);var b2=h("button","複製","btn g");b2.onclick=function(){copy(cap,b2)};m2.appendChild(b2);o.appendChild(m2);o.appendChild(h("p","發之前看一下：只引用一句、不放客人的名字，最好先問過客人。","sm"))}
+ if(neg)o.appendChild(h("p","小提醒：公開回覆不要爭辯、不要提到客人的個資，也不要在這裡承諾賠償，細節請轉到私訊處理。","sm"))};
+
+/* 菜價 */
+var L=ld("ledger",[]);
+function pr(){var g={},ups=[],tb=$("pt");function cg(k){var a=g[k];return a.length>1?(a[a.length-1].p-a[a.length-2].p)/a[a.length-2].p:-9}tb.innerHTML="";L.forEach(function(r){(g[r.i]=g[r.i]||[]).push(r)});
+ Object.keys(g).sort(function(x,y){return cg(y)-cg(x)}).forEach(function(k){var a=g[k],l=a[a.length-1],pv=a.length>1?a[a.length-2]:null,pc=pv?(l.p-pv.p)/pv.p*100:null,tr=document.createElement("tr");if(pc!==null&&pc>=10){ups.push(k);tr.style.background="rgba(255,157,140,.12)"}
+  tr.appendChild(h("td",k));tr.appendChild(h("td",l.p+" 元"));tr.appendChild(h("td",pc===null?"—":(pc>0?"▲":pc<0?"▼":"")+Math.abs(pc).toFixed(0)+"%",pc===null||Math.abs(pc)<1?"":pc>0?"up":"dn"));tr.appendChild(h("td",""+a.length));tb.appendChild(tr)});
+ var dl=$("pl");dl.innerHTML="";Object.keys(g).forEach(function(k){var o=document.createElement("option");o.value=k;dl.appendChild(o)});
+ $("ps").textContent=!L.length?"帳本還是空的":ups.length?"漲價超過 10%：「"+ups.join("、")+"」":"目前沒有漲價超過 10% 的菜"}
+function addP(i,p){if(i&&p>0){L.push({d:dk(),i:i,p:p});return 1}return 0}
+$("pa").onclick=function(){var n=addP($("pn").value.trim(),parseFloat($("pp").value));if(n){sv("ledger",L);pr();$("pm").textContent="已記下。同一樣菜記過兩次才看得出漲跌。";$("pn").value="";$("pp").value=""}else $("pm").textContent="品項和單價都要填。"};
+$("pi").onclick=function(){var n=0;$("pb").value.split(/\n/).forEach(function(l){var p=l.replace(/[`|]/g," ").trim().split(/[,，\t]/).map(function(x){return x.trim()});if(p.length>=2)n+=addP(p[0],parseFloat(p[p.length-1].replace(/[^\d.]/g,"")))});
+ sv("ledger",L);pr();$("pm").textContent="匯入 "+n+" 筆。";$("pb").value=""};
+$("pc").onclick=function(){var b=$("pc");if(b.dataset.ok){L=[];sv("ledger",L);pr();b.textContent="清空帳本";delete b.dataset.ok}else{b.dataset.ok="1";b.textContent="再按一次確認清空"}};
+$("pu").onclick=function(){var x=L.pop();if(x){sv("ledger",L);pr();$("pm").textContent="已撤銷："+x.i+" "+x.p+" 元"}else $("pm").textContent="帳本是空的"};
+$("px").onclick=function(){if(!L.length){$("pm").textContent="帳本是空的";return}var c="\ufeff日期,品項,單價\r\n"+L.map(function(r){return r.d+","+String(r.i).replace(/[",\r\n]/g,"")+","+r.p}).join("\r\n");saveF("chuanyutang-prices.csv",c,$("pm"),"已下載，可用 Excel 或 Google 試算表開啟，也當作備份")};pr();
+
+/* 更多 */
+var BRAND="川魚堂 藥膳火鍋，新北市中和區自立路 58 巷 2 號。營業 17:00–01:00，週三公休，走深夜食堂路線。1 間店、約 12 個座位含吧台。自熬湯底個人鍋（也有個人鴛鴦鍋），也做外帶。三種湯底：養生藥膳、大漢蒙古（奶香）、天香麻辣（不用牛油），每天各限量 20 鍋。寵物友善，有店貓酒酒。";
+function links(){var i=$("idea").value.trim()||"（請老闆補上今天的事）",p="你是店貓「酒酒」，替以下餐廳寫社群貼文，語氣溫暖、有點傲嬌、口語、繁體中文（台灣用語）。\n店家資料："+BRAND+"\n老闆今天說的事：「"+i+"」\n規則：只能用以上資料，不可編造價格、折扣、剩餘鍋數、食材功效。請給我：1. IG 輪播 5 張文案 2. 15 秒 Reels 腳本 3. IG／FB 貼文含 4 個 hashtag 4. LINE 推播 50 字內。";
+ $("oc").href="https://claude.ai/new?q="+encodeURIComponent(p);$("og").href="https://chatgpt.com/?q="+encodeURIComponent(p)}
+$("idea").oninput=links;links();
+var FQ=[["營業時間","川魚堂營業時間 17:00–01:00，週三公休。"],["地址交通","新北市中和區自立路 58 巷 2 號，捷運秀朗橋站 2 號出口步行約 4 分鐘。"],["外帶／線上點餐","也可以外帶，線上點餐在這裡：https://shop.ichefpos.com/store/mGwgwyVS/ordering"],["可以帶毛孩嗎","寵物友善，歡迎帶毛孩來。店裡有一隻店貓酒酒。"],["湯底有哪些","我們有三種自熬湯底：養生藥膳、大漢蒙古（奶香）、天香麻辣（不用牛油），每種每天限量 20 鍋，賣完就沒有。"],["座位","店裡約 12 個座位，含吧台。人多的話建議早點來。"]];
+FQ.forEach(function(q){var d=h("div"),b=h("button",q[0],"btn g");b.onclick=function(){copy(q[1],b)};d.appendChild(b);d.appendChild(h("span",q[1],"sm"));$("fq").appendChild(d)});
+var DG=ld("daily",[]);
+function dlist(){var tb=$("dt");tb.innerHTML="";DG.slice(-7).reverse().forEach(function(r){var tr=document.createElement("tr");[r.k.slice(5),r.g,"NT$ "+r.m,r.n||"—"].forEach(function(x){tr.appendChild(h("td",""+x))});tb.appendChild(tr)});
+ var a=DG.slice(-7),sm=function(k){return a.reduce(function(s,r){return s+r[k]},0)/a.length};$("da").textContent=a.length?"近 "+a.length+" 天平均：每天 "+Math.round(sm("g"))+" 組、NT$ "+Math.round(sm("m")).toLocaleString():"還沒有紀錄"}
+$("ds").onclick=function(){var g=parseInt($("dg").value),m=parseFloat($("dm").value);if(!(g>=0)||!(m>=0)){$("dmsg").textContent="組數和營業額都要填。";return}DG=DG.filter(function(r){return r.k!==dk()});DG.push({k:dk(),g:g,m:m,n:$("dn").value.trim()});DG=DG.slice(-60);sv("daily",DG);dlist();$("dmsg").textContent="已存今天。同一天再存會覆蓋。";$("dg").value=$("dm").value=$("dn").value=""};
+$("dx").onclick=function(){var b=$("dx");if(b.dataset.ok){DG=[];sv("daily",DG);dlist();b.textContent="清空小記";delete b.dataset.ok}else{b.dataset.ok="1";b.textContent="再按一次確認清空"}};dlist();
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,on=false;
+if(!SR){$("mic").classList.add("hide");$("mm").textContent="這個瀏覽器不支援語音，請直接打字，或改用 Chrome／Safari。"}
+else $("mic").onclick=function(){if(on){rec.stop();return}rec=new SR();rec.lang="zh-TW";
+ rec.onresult=function(e){$("idea").value=($("idea").value?$("idea").value+"，":"")+e.results[0][0].transcript;links()};
+ rec.onerror=function(e){$("mm").textContent=e.error==="not-allowed"?"需要允許使用麥克風。":"沒聽清楚，再講一次。"};
+ rec.onend=function(){on=false;$("mic").textContent="🎤 開始講"};
+ try{rec.start();on=true;$("mic").textContent="⏹ 正在聽";$("mm").textContent=""}catch(e){}};
+var FO=[["上上籤","今天的你，適合被一鍋熱湯好好照顧。","養生藥膳"],["大吉","難得的好天氣，連酒酒都想出門。吃點辣的慶祝一下。","天香麻辣"],["中吉","事情做到一半也沒關係，先吃飽再說。","大漢蒙古（奶香）"],["小吉","今天會遇到一件小小的好事，可能是湯剛好煮開。","養生藥膳"],["吉","別急，慢慢來，酒酒也是睡飽了才上班。","大漢蒙古（奶香）"],["末吉","有點累的話，早點來吧台坐，不用說話也可以。","大漢蒙古（奶香）"],["大吉","今天適合約朋友，人多才熱鬧。","天香麻辣"],["中吉","今天適合一個人，深夜食堂在等你。","養生藥膳"],["小吉","帶毛孩一起來，酒酒會假裝不在意。","養生藥膳"],["上上籤","把煩惱放進鍋裡，煮一煮就不見了。","天香麻辣"]],TX="";
+$("dr").onclick=function(){var s=ld("fo",null),n=s&&s.k===dk()?s.n:Math.floor(Math.random()*FO.length);sv("fo",{k:dk(),n:n});var f=FO[n];
+ TX="【酒酒籤｜"+f[0]+"】\n"+f[1]+"\n今晚推薦："+f[2]+"\n川魚堂 藥膳火鍋｜中和秀朗橋站";$("fo").textContent=TX;$("fo").classList.remove("hide");$("cf").classList.remove("hide")};
+$("cf").onclick=function(){copy(TX,$("mf"))};
+(function(){var e=$("in"),k=function(){if(e.dataset.d)return;e.dataset.d=1;e.classList.add("go");setTimeout(function(){e.remove()},800)},seen=0;
+try{seen=sessionStorage.getItem("intro")}catch(x){}
+if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){e.remove();return}
+try{sessionStorage.setItem("intro","1")}catch(x){}
+e.onclick=k;setTimeout(k,2800)})();
+</script></body></html>
